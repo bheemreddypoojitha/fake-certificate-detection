@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Forgery Detection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: url("/static/bg.jpeg") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+        }
+        .container {
+            max-width: 900px;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .btn-upload {
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-upload:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .valid {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .forgery {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .card img {
+            border-radius: 8px;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Certificate Forgery Detection</h2>
+
+        <form action="/" method="POST" enctype="multipart/form-data" class="text-center">
+            <div class="mb-3">
+                <input type="text" name="name" class="form-control" placeholder="Enter Your Name" required>
+            </div>
+            <div class="mb-3">
+                <select name="certificate_type" class="form-control" required>
+                    <option value="" disabled selected>Select Certificate Type</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Employment">Employment</option>
+                    <option value="Government">Government</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <input type="file" name="file" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-upload">Upload & Detect</button>
+        </form>
+
+        {% if result %}
+            <div class="result {% if 'Valid' in result %}valid{% else %}forgery{% endif %}">
+                {{ result }}
+            </div>
+        {% endif %}
+
+        {% if uploaded_image %}
+            <h3 class="text-center mt-4">Uploaded & Processed Images</h3>
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Uploaded Image</h5>
+                        <img src="{{ uploaded_image }}" class="img-fluid" alt="Uploaded Image">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Edge Detection</h5>
+                        <img src="{{ edge_image }}" class="img-fluid" alt="Edge Detection">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Infrared (IR) Enhancement</h5>
+                        <img src="{{ ir_image }}" class="img-fluid" alt="IR Enhancement">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Ultraviolet (UV) Enhancement</h5>
+                        <img src="{{ uv_image }}" class="img-fluid" alt="UV Enhancement">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Visible Light Enhancement</h5>
+                        <img src="{{ visible_image }}" class="img-fluid" alt="Visible Light Enhancement">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Hologram Detection</h5>
+                        <img src="{{ hologram_image }}" class="img-fluid" alt="Hologram Detection">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Microtext Enhancement</h5>
+                        <img src="{{ microtext_image }}" class="img-fluid" alt="Microtext Enhancement">
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
